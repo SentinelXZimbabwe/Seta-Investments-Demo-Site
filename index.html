@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SETA Investments | Premium Car Dealership</title>
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    :root{
+        --red:#e10600;
+        --dark:#0b0b0b;
+        --white:#ffffff;
+        --gray:#bdbdbd;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif;}
+
+    body{
+        background: linear-gradient(120deg, #0b0b0b, #1a1a1a);
+        color:white;
+    }
+
+    header{
+        padding:20px 40px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        border-bottom:1px solid rgba(255,255,255,0.1);
+    }
+
+    .logo{
+        font-size:22px;
+        font-weight:bold;
+        color:var(--red);
+        letter-spacing:1px;
+    }
+
+    nav a{
+        color:white;
+        margin-left:20px;
+        text-decoration:none;
+        font-size:14px;
+    }
+
+    nav a:hover{color:var(--red);}
+
+    .hero{
+        text-align:center;
+        padding:80px 20px 40px;
+    }
+
+    .hero h1{
+        font-size:42px;
+        color:var(--white);
+    }
+
+    .hero p{
+        color:var(--gray);
+        margin-top:10px;
+    }
+
+    .cta{
+        margin-top:20px;
+    }
+
+    .btn{
+        background:var(--red);
+        padding:12px 20px;
+        border:none;
+        color:white;
+        border-radius:8px;
+        cursor:pointer;
+        font-weight:bold;
+        text-decoration:none;
+        display:inline-block;
+    }
+
+    .btn:hover{opacity:0.85;}
+
+    .gallery{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+        gap:20px;
+        padding:40px;
+    }
+
+    .card{
+        background:rgba(255,255,255,0.05);
+        border:1px solid rgba(255,255,255,0.08);
+        border-radius:14px;
+        overflow:hidden;
+        transition:0.3s;
+        position:relative;
+    }
+
+    .card:hover{
+        transform:translateY(-6px);
+        border-color:var(--red);
+    }
+
+    .card img{
+        width:100%;
+        height:180px;
+        object-fit:cover;
+        background:#111;
+    }
+
+    .card-content{
+        padding:15px;
+    }
+
+    .card h3{
+        font-size:16px;
+        margin-bottom:8px;
+    }
+
+    .meta{
+        font-size:12px;
+        color:var(--gray);
+        margin-bottom:10px;
+    }
+
+    .enquire{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+    }
+
+    .wa-btn{
+        background:#25D366;
+        color:white;
+        padding:8px 12px;
+        border-radius:6px;
+        text-decoration:none;
+        font-size:12px;
+        display:flex;
+        align-items:center;
+        gap:6px;
+    }
+
+    footer{
+        text-align:center;
+        padding:30px;
+        color:var(--gray);
+        border-top:1px solid rgba(255,255,255,0.1);
+        margin-top:40px;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SETA Investments</div>
+    <nav>
+        <a href="#gallery">Cars</a>
+        <a href="#contact">Contact</a>
+        <a href="https://wa.me/263772397014" target="_blank">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Premium Cars. Trusted Deals.</h1>
+    <p>Explore quality vehicles and connect instantly with SETA Investments.</p>
+    <div class="cta">
+        <a class="btn" href="#gallery">Browse Inventory</a>
+    </div>
+</section>
+
+<section id="gallery" class="gallery"></section>
+
+<footer id="contact">
+    <p><i class="fa-brands fa-whatsapp"></i> Enquiries: +263 772 397 014</p>
+    <p>SETA Investments © 2026 — All Rights Reserved</p>
+</footer>
+
+<script>
+const WHATSAPP_NUMBER = "263772397014";
+const gallery = document.getElementById("gallery");
+
+/**
+ * Auto-load images from:
+ * car-samples/1.jpg, 2.jpg, 3.jpg ... until failure
+ */
+let index = 1;
+const maxAttempts = 200; // safety cap
+
+function createCard(src, title){
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+        <img src="${src}" alt="Car ${title}" onerror="this.parentElement.remove()">
+        <div class="card-content">
+            <h3>Premium Vehicle ${title}</h3>
+            <div class="meta">Available for inspection • SETA Verified</div>
+            <div class="enquire">
+                <span><i class="fa-solid fa-car"></i> In Stock</span>
+                <a class="wa-btn" target="_blank"
+                   href="https://wa.me/${WHATSAPP_NUMBER}?text=Hello%20SETA%20Investments,%20I'm%20interested%20in%20Car%20${title}">
+                   <i class="fa-brands fa-whatsapp"></i> Enquire
+                </a>
+            </div>
+        </div>
+    `;
+    return card;
+}
+
+function loadNext(){
+    if(index > maxAttempts) return;
+
+    const src = `car-samples/${index}.jpg`;
+
+    const img = new Image();
+    img.src = src;
+
+    img.onload = () => {
+        gallery.appendChild(createCard(src, index));
+        index++;
+        loadNext();
+    };
+
+    img.onerror = () => {
+        // stop if first failure after some images
+        if(index <= 3){
+            index++;
+            loadNext();
+        }
+    };
+}
+
+loadNext();
+</script>
+
+</body>
+</html>

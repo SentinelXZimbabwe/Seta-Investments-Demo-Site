@@ -5,149 +5,235 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>SETA Investments | Premium Car Dealership</title>
 
-<!-- Icons -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
-    :root{
-        --red:#e10600;
-        --dark:#0b0b0b;
-        --white:#ffffff;
-        --gray:#bdbdbd;
-    }
+:root{
+    --red:#e10600;
+    --dark:#0b0b0b;
+    --white:#ffffff;
+    --gray:#bdbdbd;
+}
 
-    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif;}
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
 
-    body{
-        background: linear-gradient(120deg, #0b0b0b, #1a1a1a);
-        color:white;
-    }
+body{
+    background:linear-gradient(120deg,#0b0b0b,#1a1a1a);
+    color:white;
+    overflow-x:hidden;
+}
 
-    header{
-        padding:20px 40px;
-        display:flex;
-        justify-content:space-between;
-        align-items:center;
-        border-bottom:1px solid rgba(255,255,255,0.1);
-    }
+/* HEADER */
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(11,11,11,0.85);
+    backdrop-filter:blur(10px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 20px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
 
-    .logo{
-        font-size:22px;
-        font-weight:bold;
-        color:var(--red);
-        letter-spacing:1px;
-    }
+.logo{
+    font-size:clamp(16px,2vw,22px);
+    font-weight:700;
+    color:var(--red);
+}
 
-    nav a{
-        color:white;
-        margin-left:20px;
-        text-decoration:none;
-        font-size:14px;
-    }
+/* NAV */
+nav{
+    display:flex;
+    gap:18px;
+    align-items:center;
+}
 
-    nav a:hover{color:var(--red);}
+nav a{
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+}
 
-    .hero{
-        text-align:center;
-        padding:80px 20px 40px;
-    }
+nav a:hover{
+    color:var(--red);
+}
 
-    .hero h1{
-        font-size:42px;
-        color:var(--white);
-    }
+/* HAMBURGER */
+.menu-toggle{
+    display:none;
+    font-size:20px;
+    cursor:pointer;
+}
 
-    .hero p{
-        color:var(--gray);
-        margin-top:10px;
-    }
+/* HERO */
+.hero{
+    text-align:center;
+    padding:70px 20px 30px;
+}
 
-    .cta{
-        margin-top:20px;
-    }
+.hero h1{
+    font-size:clamp(26px,5vw,44px);
+}
 
-    .btn{
-        background:var(--red);
-        padding:12px 20px;
-        border:none;
-        color:white;
-        border-radius:8px;
-        cursor:pointer;
-        font-weight:bold;
-        text-decoration:none;
-        display:inline-block;
-    }
+.hero p{
+    margin-top:10px;
+    color:var(--gray);
+    font-size:clamp(13px,2.5vw,16px);
+}
 
-    .btn:hover{opacity:0.85;}
+.cta{
+    margin-top:20px;
+}
 
-    .gallery{
-        display:grid;
-        grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-        gap:20px;
-        padding:40px;
-    }
+.btn{
+    background:var(--red);
+    padding:12px 18px;
+    border:none;
+    border-radius:10px;
+    color:white;
+    font-weight:bold;
+    text-decoration:none;
+    display:inline-block;
+    min-width:140px;
+    text-align:center;
+}
 
-    .card{
-        background:rgba(255,255,255,0.05);
-        border:1px solid rgba(255,255,255,0.08);
-        border-radius:14px;
-        overflow:hidden;
-        transition:0.3s;
-        position:relative;
-    }
+/* GALLERY */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:15px;
+    padding:20px;
+}
 
-    .card:hover{
-        transform:translateY(-6px);
-        border-color:var(--red);
-    }
+.card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:14px;
+    overflow:hidden;
+    transition:0.25s ease;
+}
 
-    .card img{
-        width:100%;
-        height:180px;
-        object-fit:cover;
+.card:hover{
+    transform:translateY(-5px);
+    border-color:var(--red);
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    background:#111;
+}
+
+.card-content{
+    padding:12px;
+}
+
+.card h3{
+    font-size:15px;
+    margin-bottom:6px;
+}
+
+.meta{
+    font-size:12px;
+    color:var(--gray);
+    margin-bottom:10px;
+}
+
+.enquire{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.wa-btn{
+    background:#25D366;
+    color:white;
+    padding:10px 12px;
+    border-radius:8px;
+    text-decoration:none;
+    font-size:12px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    min-width:110px;
+    justify-content:center;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:25px;
+    color:var(--gray);
+    border-top:1px solid rgba(255,255,255,0.08);
+    margin-top:30px;
+    font-size:13px;
+}
+
+/* MOBILE NAV */
+@media (max-width:768px){
+
+    nav{
+        position:absolute;
+        top:60px;
+        right:0;
         background:#111;
-    }
-
-    .card-content{
+        flex-direction:column;
+        width:200px;
         padding:15px;
+        border-left:1px solid rgba(255,255,255,0.1);
+        display:none;
     }
 
-    .card h3{
-        font-size:16px;
-        margin-bottom:8px;
-    }
-
-    .meta{
-        font-size:12px;
-        color:var(--gray);
-        margin-bottom:10px;
-    }
-
-    .enquire{
+    nav.active{
         display:flex;
-        justify-content:space-between;
-        align-items:center;
+    }
+
+    .menu-toggle{
+        display:block;
+        color:white;
+    }
+}
+
+/* VERY SMALL SCREENS */
+@media (max-width:420px){
+    .card img{
+        height:160px;
     }
 
     .wa-btn{
-        background:#25D366;
-        color:white;
-        padding:8px 12px;
-        border-radius:6px;
-        text-decoration:none;
-        font-size:12px;
-        display:flex;
-        align-items:center;
-        gap:6px;
+        font-size:11px;
+        padding:9px;
     }
+}
 
-    footer{
-        text-align:center;
-        padding:30px;
-        color:var(--gray);
-        border-top:1px solid rgba(255,255,255,0.1);
-        margin-top:40px;
-    }
+/* FLOATING WHATSAPP BUTTON */
+.floating-wa{
+    position:fixed;
+    bottom:18px;
+    right:18px;
+    background:#25D366;
+    color:white;
+    width:56px;
+    height:56px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    z-index:999;
+}
 </style>
 </head>
 
@@ -155,7 +241,10 @@
 
 <header>
     <div class="logo">SETA Investments</div>
-    <nav>
+
+    <i class="fa-solid fa-bars menu-toggle" onclick="toggleMenu()"></i>
+
+    <nav id="nav">
         <a href="#gallery">Cars</a>
         <a href="#contact">Contact</a>
         <a href="https://wa.me/263772397014" target="_blank">
@@ -166,41 +255,50 @@
 
 <section class="hero">
     <h1>Premium Cars. Trusted Deals.</h1>
-    <p>Explore quality vehicles and connect instantly with SETA Investments.</p>
+    <p>Browse verified vehicles and connect instantly via WhatsApp.</p>
     <div class="cta">
-        <a class="btn" href="#gallery">Browse Inventory</a>
+        <a class="btn" href="#gallery">View Inventory</a>
     </div>
 </section>
 
 <section id="gallery" class="gallery"></section>
 
 <footer id="contact">
-    <p><i class="fa-brands fa-whatsapp"></i> Enquiries: +263 772 397 014</p>
-    <p>SETA Investments © 2026 — All Rights Reserved</p>
+    <p><i class="fa-brands fa-whatsapp"></i> +263 772 397 014</p>
+    <p>SETA Investments © 2026</p>
 </footer>
+
+<!-- Floating WhatsApp -->
+<a class="floating-wa" href="https://wa.me/263772397014" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
 
 <script>
 const WHATSAPP_NUMBER = "263772397014";
 const gallery = document.getElementById("gallery");
+const nav = document.getElementById("nav");
+
+function toggleMenu(){
+    nav.classList.toggle("active");
+}
 
 /**
- * Auto-load images from:
- * car-samples/1.jpg, 2.jpg, 3.jpg ... until failure
+ * Auto-load images: car-samples/1.jpg ... n.jpg
  */
 let index = 1;
-const maxAttempts = 200; // safety cap
+const max = 200;
 
 function createCard(src, title){
     const card = document.createElement("div");
     card.className = "card";
 
     card.innerHTML = `
-        <img src="${src}" alt="Car ${title}" onerror="this.parentElement.remove()">
+        <img src="${src}" alt="Car ${title}">
         <div class="card-content">
-            <h3>Premium Vehicle ${title}</h3>
-            <div class="meta">Available for inspection • SETA Verified</div>
+            <h3>SETA Vehicle ${title}</h3>
+            <div class="meta">Verified listing • Available now</div>
             <div class="enquire">
-                <span><i class="fa-solid fa-car"></i> In Stock</span>
+                <span><i class="fa-solid fa-car"></i></span>
                 <a class="wa-btn" target="_blank"
                    href="https://wa.me/${WHATSAPP_NUMBER}?text=Hello%20SETA%20Investments,%20I'm%20interested%20in%20Car%20${title}">
                    <i class="fa-brands fa-whatsapp"></i> Enquire
@@ -212,10 +310,9 @@ function createCard(src, title){
 }
 
 function loadNext(){
-    if(index > maxAttempts) return;
+    if(index > max) return;
 
     const src = `car-samples/${index}.jpg`;
-
     const img = new Image();
     img.src = src;
 
@@ -226,7 +323,6 @@ function loadNext(){
     };
 
     img.onerror = () => {
-        // stop if first failure after some images
         if(index <= 3){
             index++;
             loadNext();

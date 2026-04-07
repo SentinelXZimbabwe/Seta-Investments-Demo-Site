@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>SETA Investments | Premium Car Dealership</title>
+<title>SETA Investments | Car Sales, Breakings & Spares</title>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
@@ -15,7 +15,6 @@
     --gray:#bdbdbd;
 }
 
-/* RESET */
 *{
     margin:0;
     padding:0;
@@ -44,29 +43,25 @@ header{
 }
 
 .logo{
-    font-size:clamp(16px,2vw,22px);
+    font-size:18px;
     font-weight:700;
     color:var(--red);
 }
 
-/* NAV */
 nav{
     display:flex;
-    gap:18px;
+    gap:15px;
     align-items:center;
 }
 
 nav a{
     color:white;
     text-decoration:none;
-    font-size:14px;
+    font-size:13px;
 }
 
-nav a:hover{
-    color:var(--red);
-}
+nav a:hover{color:var(--red);}
 
-/* HAMBURGER */
 .menu-toggle{
     display:none;
     font-size:20px;
@@ -76,34 +71,45 @@ nav a:hover{
 /* HERO */
 .hero{
     text-align:center;
-    padding:70px 20px 30px;
+    padding:60px 20px 20px;
 }
 
 .hero h1{
-    font-size:clamp(26px,5vw,44px);
+    font-size:clamp(24px,5vw,42px);
 }
 
 .hero p{
-    margin-top:10px;
     color:var(--gray);
-    font-size:clamp(13px,2.5vw,16px);
+    margin-top:10px;
+    font-size:14px;
 }
 
-.cta{
-    margin-top:20px;
+/* SECTIONS */
+.section-title{
+    padding:20px;
+    font-size:18px;
+    color:var(--red);
 }
 
-.btn{
-    background:var(--red);
-    padding:12px 18px;
-    border:none;
-    border-radius:10px;
-    color:white;
-    font-weight:bold;
-    text-decoration:none;
-    display:inline-block;
-    min-width:140px;
-    text-align:center;
+/* SERVICES */
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+    padding:0 20px 20px;
+}
+
+.service-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:14px;
+    padding:15px;
+}
+
+.service-card i{
+    font-size:22px;
+    color:var(--red);
+    margin-bottom:10px;
 }
 
 /* GALLERY */
@@ -116,58 +122,75 @@ nav a:hover{
 
 .card{
     background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.08);
     border-radius:14px;
     overflow:hidden;
-    transition:0.25s ease;
-}
-
-.card:hover{
-    transform:translateY(-5px);
-    border-color:var(--red);
+    border:1px solid rgba(255,255,255,0.08);
 }
 
 .card img{
     width:100%;
-    height:180px;
+    height:170px;
     object-fit:cover;
-    background:#111;
 }
 
 .card-content{
     padding:12px;
 }
 
-.card h3{
-    font-size:15px;
-    margin-bottom:6px;
-}
-
 .meta{
     font-size:12px;
     color:var(--gray);
-    margin-bottom:10px;
-}
-
-.enquire{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
+    margin:6px 0;
 }
 
 .wa-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
     background:#25D366;
     color:white;
-    padding:10px 12px;
+    padding:10px;
     border-radius:8px;
     text-decoration:none;
     font-size:12px;
-    display:flex;
-    align-items:center;
-    gap:6px;
-    min-width:110px;
-    justify-content:center;
+}
+
+/* FORMS */
+.forms{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:15px;
+    padding:20px;
+}
+
+.form-box{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:14px;
+    padding:15px;
+}
+
+input, textarea, select{
+    width:100%;
+    margin-top:10px;
+    padding:10px;
+    border-radius:8px;
+    border:none;
+    outline:none;
+    background:#111;
+    color:white;
+}
+
+button{
+    margin-top:12px;
+    width:100%;
+    padding:12px;
+    background:var(--red);
+    border:none;
+    border-radius:8px;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
 }
 
 /* FOOTER */
@@ -176,13 +199,28 @@ footer{
     padding:25px;
     color:var(--gray);
     border-top:1px solid rgba(255,255,255,0.08);
-    margin-top:30px;
     font-size:13px;
 }
 
-/* MOBILE NAV */
-@media (max-width:768px){
+/* FLOAT WA */
+.floating-wa{
+    position:fixed;
+    bottom:18px;
+    right:18px;
+    width:55px;
+    height:55px;
+    background:#25D366;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    color:white;
+    z-index:999;
+}
 
+/* MOBILE */
+@media(max-width:768px){
     nav{
         position:absolute;
         top:60px;
@@ -191,48 +229,11 @@ footer{
         flex-direction:column;
         width:200px;
         padding:15px;
-        border-left:1px solid rgba(255,255,255,0.1);
         display:none;
     }
 
-    nav.active{
-        display:flex;
-    }
-
-    .menu-toggle{
-        display:block;
-        color:white;
-    }
-}
-
-/* VERY SMALL SCREENS */
-@media (max-width:420px){
-    .card img{
-        height:160px;
-    }
-
-    .wa-btn{
-        font-size:11px;
-        padding:9px;
-    }
-}
-
-/* FLOATING WHATSAPP BUTTON */
-.floating-wa{
-    position:fixed;
-    bottom:18px;
-    right:18px;
-    background:#25D366;
-    color:white;
-    width:56px;
-    height:56px;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:24px;
-    box-shadow:0 10px 25px rgba(0,0,0,0.3);
-    z-index:999;
+    nav.active{display:flex;}
+    .menu-toggle{display:block;color:white;}
 }
 </style>
 </head>
@@ -241,96 +242,168 @@ footer{
 
 <header>
     <div class="logo">SETA Investments</div>
-
     <i class="fa-solid fa-bars menu-toggle" onclick="toggleMenu()"></i>
 
     <nav id="nav">
+        <a href="#services">Services</a>
         <a href="#gallery">Cars</a>
-        <a href="#contact">Contact</a>
-        <a href="https://wa.me/263772397014" target="_blank">
-            <i class="fa-brands fa-whatsapp"></i> WhatsApp
-        </a>
+        <a href="#forms">Enquiries</a>
+        <a href="https://wa.me/263772397014"><i class="fa-brands fa-whatsapp"></i></a>
     </nav>
 </header>
 
 <section class="hero">
-    <h1>Premium Cars. Trusted Deals.</h1>
-    <p>Browse verified vehicles and connect instantly via WhatsApp.</p>
-    <div class="cta">
-        <a class="btn" href="#gallery">View Inventory</a>
-    </div>
+    <h1>Cars. Breakings. Spare Parts.</h1>
+    <p>Full automotive solutions — buy, sell, or source parts instantly.</p>
 </section>
 
+<!-- SERVICES -->
+<h2 class="section-title">Our Services</h2>
+
+<section id="services" class="services">
+
+    <div class="service-card">
+        <i class="fa-solid fa-car"></i>
+        <h3>Car Sales</h3>
+        <p>Quality inspected vehicles available for immediate purchase.</p>
+    </div>
+
+    <div class="service-card">
+        <i class="fa-solid fa-screwdriver-wrench"></i>
+        <h3>Car Breakings</h3>
+        <p>We dismantle vehicles and supply tested used parts.</p>
+    </div>
+
+    <div class="service-card">
+        <i class="fa-solid fa-gears"></i>
+        <h3>Spare Parts</h3>
+        <p>Affordable OEM & aftermarket spare parts sourcing.</p>
+    </div>
+
+</section>
+
+<!-- GALLERY -->
+<h2 class="section-title">Available Vehicles</h2>
 <section id="gallery" class="gallery"></section>
 
-<footer id="contact">
+<!-- FORMS -->
+<h2 class="section-title">Make an Enquiry / Sell Your Vehicle</h2>
+
+<section id="forms" class="forms">
+
+<!-- SELL CAR -->
+<div class="form-box">
+    <h3>Sell Your Vehicle</h3>
+
+    <input id="sell_name" placeholder="Your Name">
+    <input id="sell_vehicle" placeholder="Vehicle Make & Model">
+    <input id="sell_price" placeholder="Expected Price (USD)">
+    <textarea id="sell_notes" placeholder="Condition / Notes"></textarea>
+
+    <button onclick="sendSell()">
+        Send Offer via WhatsApp
+    </button>
+</div>
+
+<!-- GENERAL ENQUIRY -->
+<div class="form-box">
+    <h3>General Enquiry</h3>
+
+    <input id="inq_name" placeholder="Your Name">
+    <select id="inq_type">
+        <option>Car Purchase</option>
+        <option>Spare Parts</option>
+        <option>Car Breakings</option>
+    </select>
+    <textarea id="inq_msg" placeholder="Your Message"></textarea>
+
+    <button onclick="sendEnquiry()">
+        Send Enquiry
+    </button>
+</div>
+
+</section>
+
+<footer>
     <p><i class="fa-brands fa-whatsapp"></i> +263 772 397 014</p>
     <p>SETA Investments © 2026</p>
 </footer>
 
-<!-- Floating WhatsApp -->
-<a class="floating-wa" href="https://wa.me/263772397014" target="_blank">
+<a class="floating-wa" href="https://wa.me/263772397014">
     <i class="fa-brands fa-whatsapp"></i>
 </a>
 
 <script>
-const WHATSAPP_NUMBER = "263772397014";
+const WA = "263772397014";
 const gallery = document.getElementById("gallery");
-const nav = document.getElementById("nav");
 
+/* MENU */
 function toggleMenu(){
-    nav.classList.toggle("active");
+    document.getElementById("nav").classList.toggle("active");
 }
 
-/**
- * Auto-load images: car-samples/1.jpg ... n.jpg
- */
-let index = 1;
+/* CAR LOADER */
+let i = 1;
 const max = 200;
 
-function createCard(src, title){
-    const card = document.createElement("div");
-    card.className = "card";
-
-    card.innerHTML = `
-        <img src="${src}" alt="Car ${title}">
+function card(src, n){
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `
+        <img src="${src}">
         <div class="card-content">
-            <h3>SETA Vehicle ${title}</h3>
-            <div class="meta">Verified listing • Available now</div>
-            <div class="enquire">
-                <span><i class="fa-solid fa-car"></i></span>
-                <a class="wa-btn" target="_blank"
-                   href="https://wa.me/${WHATSAPP_NUMBER}?text=Hello%20SETA%20Investments,%20I'm%20interested%20in%20Car%20${title}">
-                   <i class="fa-brands fa-whatsapp"></i> Enquire
-                </a>
-            </div>
+            <h3>SETA Vehicle ${n}</h3>
+            <div class="meta">Verified Listing</div>
+            <a class="wa-btn" target="_blank"
+            href="https://wa.me/${WA}?text=Interested%20in%20Car%20${n}%20from%20SETA%20Investments">
+            <i class="fa-brands fa-whatsapp"></i> Enquire
+            </a>
         </div>
     `;
-    return card;
+    return div;
 }
 
-function loadNext(){
-    if(index > max) return;
+function load(){
+    if(i > max) return;
 
-    const src = `car-samples/${index}.jpg`;
+    const src = `car-samples/${i}.jpg`;
     const img = new Image();
     img.src = src;
 
     img.onload = () => {
-        gallery.appendChild(createCard(src, index));
-        index++;
-        loadNext();
+        gallery.appendChild(card(src,i));
+        i++;
+        load();
     };
 
     img.onerror = () => {
-        if(index <= 3){
-            index++;
-            loadNext();
-        }
+        if(i <= 3){ i++; load(); }
     };
 }
+load();
 
-loadNext();
+/* SELL VEHICLE */
+function sendSell(){
+    const msg =
+`*SELL VEHICLE REQUEST*
+Name: ${sell_name.value}
+Vehicle: ${sell_vehicle.value}
+Expected Price: ${sell_price.value}
+Notes: ${sell_notes.value}`;
+
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`);
+}
+
+/* ENQUIRY */
+function sendEnquiry(){
+    const msg =
+`*GENERAL ENQUIRY*
+Name: ${inq_name.value}
+Type: ${inq_type.value}
+Message: ${inq_msg.value}`;
+
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`);
+}
 </script>
 
 </body>
